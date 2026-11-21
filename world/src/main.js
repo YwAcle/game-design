@@ -8,6 +8,9 @@ import { floorHeight, walkable, atDoor } from './navigation.mjs';
 import { readStoredState, STORAGE_KEY } from '../../src/shared/memory-data.js';
 import { drawTrailMap } from './trail-map.js';
 import { addWoodlands } from './woodlands.js';
+import { sections } from '../passage.json';
+import { sectionAt, inPassage } from './passage.mjs';
+import { loadPassage } from './passage-scene.js';
 
 const $ = id => document.getElementById(id);
 const canvas = $('view'), atlas = $('atlas'), directory = $('places');
@@ -35,6 +38,9 @@ const houseDoors = {
 };
 let shownPlace, outdoorMemories = [];
 let route = null, stop = 0, portal = null, water, lastWater = 0;
+const secretPassage = {id: 'secret-passage', name: '秘密地道', en: 'Secret Passage', region: '霍格沃茨地下'};
+const passageLength = sections.at(-1)[0];
+let passageEntry, passageAsset, passageRequest;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const regionPins = ['hall','tower','boats','pitch','bridge','hut','forest','village','station','glass',
   'willow','shack','ruins','cave','camp','owlery','gamekeeper-trail'];
@@ -57,7 +63,7 @@ function display(place) {
   $('english').textContent = place?.en ?? 'Highland Path';
   $('region').textContent = place?.region ?? '霍格沃茨周边';
   $('note').textContent = place?.note ?? '';
-  if (walking && place && !explored.has(place.id)) {
+  if (walking && place && places.has(place.id) && !explored.has(place.id)) {
     explored.add(place.id);
     pins.get(place.id)?.classList.add('visited');
     renderExploration();
@@ -129,6 +135,33 @@ function openHouseDoor(id, href) {
 }
 
 function updateDoors() {
+  const rooms = $('rooms');
+  if (passageEntry) {
+    const distance = -eye.position.z;
+    const exit = distance < 2.5 ? places.get('willow')
+      : distance > passageLength - 2.5 ? places.get('shack') : null;
+    if (exit !== portal) {
+      portal = exit;
+      rooms.replaceChildren();
+      if (exit) {
+        const link = document.createElement('a');
+        const view = layout.views.find(view => view.id === exit.passageExit);
+        link.href = '?view=' + view.id;
+        link.textContent = exit.id === 'willow' ? '爬上梯子 · 打人柳 ↗' : '推门出去 · 尖叫棚屋 ↗';
+        link.onclick = event => {
+          event.preventDefault();
+          walk(exit, {...view, returning: true});
+          history.replaceState(null, '', link.href + '&facing=out');
+        };
+        rooms.append(link);
+      }
+    }
+    rooms.hidden = !exit;
+    rooms.classList.remove('at-door');
+    rooms.style.left = rooms.style.top = '';
+    rooms.style.bottom = `${atlas.getBoundingClientRect().bottom - placeCard.getBoundingClientRect().top + 8}px`;
+    return;
+  }
   const destination = walking ? layout.places.find(place=>atDoor(place,eye.position.x,eye.position.z)) ?? null : null;
   if (destination !== portal) {
     portal=destination;
@@ -149,16 +182,20 @@ function updateDoors() {
     }
     if (portal?.passage) {
       const tunnel = document.createElement('a');
-      const exit = places.get(portal.passage);
-      tunnel.href = '?place=' + exit.id;
-      tunnel.textContent = '穿过地道 · ' + exit.name + ' →';
-      tunnel.onclick = event => {
+      const entrance = portal;
+      tunnel.href = '?passage=' + entrance.id;
+      tunnel.textContent = '进入秘密地道 ↓';
+      tunnel.onclick = async event => {
         event.preventDefault();
-        route = null;
-        const exitView = layout.views.find(view=>view.id === exit.passageExit);
-        walk(exit, {...exitView,returning:true});
-        updateGuide();
-        history.replaceState(null,'',tunnel.href);
+        if (tunnel.getAttribute('aria-busy') === 'true') return;
+        tunnel.setAttribute('aria-busy', 'true');
+        tunnel.textContent = '正在加载地道…';
+        if (!await enterPassage(entrance, tunnel)) {
+          tunnel.removeAttribute('aria-busy');
+          tunnel.textContent = '重试进入秘密地道 ↓';
+          return;
+        }
+        if (passageEntry === entrance) history.replaceState(null, '', tunnel.href);
       };
       $('rooms').append(tunnel);
     }
@@ -177,6 +214,20 @@ function follow(itinerary) {
   route=itinerary;stop=0;walk(places.get(route.start));updateGuide();
 }
 function updateGuide() {
+  if (passageEntry) {
+    const distance = -eye.position.z;
+    const towardShack = passageEntry.id === 'willow';
+    const left = towardShack ? passageLength - distance : distance;
+    const direction = towardShack ? 1 : -1;
+    const next = clamp(distance + direction * 4, 0, passageLength);
+    const [x] = sectionAt(sections, next);
+    $('guide').hidden = false;
+    $('waypoint').textContent = '通往' + places.get(passageEntry.passage).name;
+    $('remaining').textContent = Math.ceil(Math.max(0, left - .94)) + ' m';
+    $('bearing').hidden = false;
+    $('bearing').style.transform = 'rotate(' + (Math.atan2(x - eye.position.x, next - distance) + yaw) + 'rad)';
+    return;
+  }
   $('guide').hidden=!route;
   if (!route) return;
   let goal;
@@ -202,6 +253,20 @@ function updateGuide() {
 
 function openTrailMap() {
   keys.clear();
+  if (passageEntry) {
+    const a = places.get('willow').door, b = places.get('shack').door;
+    const dx = b[0] - a[0], dz = b[1] - a[1];
+    const angle = Math.atan2(-dx, -dz);
+    const project = (x, distance) => [
+      a[0] + dx * distance / passageLength + x * Math.cos(angle),
+      a[1] + dz * distance / passageLength - x * Math.sin(angle),
+    ];
+    const line = sections.map(([distance, x]) => project(x, distance));
+    drawTrailMap($('trail-chart'), layout, nav, project(eye.position.x, -eye.position.z), null, 0, yaw + angle, line);
+    $('trail-map-status').textContent = '当前位置 · 秘密地道　虚线连接打人柳与尖叫棚屋';
+    trailMap.showModal();
+    return;
+  }
   const point = walking ? [eye.position.x, eye.position.z] : selected.at;
   drawTrailMap($('trail-chart'), layout, nav, point, route, stop, walking ? yaw : null);
   const locationName = (walking ? shownPlace?.name : selected.name) ?? '高地小径';
@@ -233,19 +298,64 @@ function zoom(factor) {
   offset.setLength(clamp(offset.length()*factor, orbit.minDistance, orbit.maxDistance));
   mapCamera.position.copy(orbit.target).add(offset); orbit.update(); dirty = true;
 }
-function walk(place, {at=place.at, look=place.look, tilt=place.pitch ?? (place.id === 'boats' ? .045 : .03), returning=false, heading}={}) {
+function beginWalk() {
   walking = true; orbit.enabled = false; keys.clear();
+  atlas.classList.add('walking');
+  $('map-toggle').hidden = false; $('enter').hidden = true; $('touch').hidden = !mobile.matches;
+  $('hint').textContent = mobile.matches ? '方向键移动 · 拖动画面转向' : 'WASD / 方向键 · Shift 跑步 · 拖动转向 · M 全图';
+  canvas.focus({preventScroll:true});dirty=true;
+}
+function walk(place, {at=place.at, look=place.look, tilt=place.pitch ?? (place.id === 'boats' ? .045 : .03), returning=false, heading}={}) {
+  if (passageEntry) clearPassage();
+  beginWalk();
   select(place);
   nearby = place;
   const [x,z] = at;
   eye.position.set(x, floor(x,z) + eyeHeight, z);
   yaw = heading ?? (Math.atan2(x-look[0],z-look[1])+(returning?Math.PI:0)); pitch=returning?0:tilt;
-  eye.rotation.set(pitch,yaw,0,'YXZ'); atlas.classList.add('walking');
-  $('map-toggle').hidden = false; $('enter').hidden = true; $('touch').hidden = !mobile.matches;
-  $('hint').textContent = mobile.matches ? '方向键移动 · 拖动画面转向' : 'WASD / 方向键 · Shift 跑步 · 拖动转向 · M 全图';
-  display(place);canvas.focus({preventScroll:true});dirty=true;
+  eye.rotation.set(pitch,yaw,0,'YXZ');
 }
-function revisitMemory(outdoor) {
+
+function clearPassage() {
+  passageEntry = portal = null;
+  $('rooms').replaceChildren();
+  $('rooms').hidden = true;
+}
+
+async function enterPassage(entrance, link, position) {
+  try {
+    passageRequest ??= loadPassage();
+    passageAsset = await passageRequest;
+  } catch (error) {
+    passageRequest = null;
+    console.error(error);
+    return false;
+  }
+  if (link && (!link.isConnected || portal !== entrance)) return false;
+  clearPassage();
+  passageEntry = nearby = entrance;
+  route = null;
+  const willow = entrance.id === 'willow';
+  const distance = willow ? 1.24 : passageLength - 1.24;
+  const [center] = sectionAt(sections, distance);
+  const [x,z,heading,tilt] = position ?? [center,-distance,willow ? 0 : Math.PI,0];
+  eye.position.set(x,sectionAt(sections, -z)[1] + eyeHeight,z);
+  yaw = heading; pitch = tilt;
+  eye.rotation.set(pitch,yaw,0,'YXZ');
+  beginWalk();
+  display(secretPassage);
+  return true;
+}
+
+async function revisitMemory(outdoor) {
+  if (outdoor.place === secretPassage.id) {
+    const [x,z] = outdoor.position;
+    const entrance = places.get(-z < passageLength / 2 ? 'willow' : 'shack');
+    if (!await enterPassage(entrance, null, inPassage(sections, x, z) ? outdoor.position : undefined)) {
+      walk(entrance, layout.views.find(view => view.id === entrance.passageExit));
+    }
+    return;
+  }
   const place = places.get(outdoor.place);
   const fallback = place ?? layout.places[0];
   const [x,z,heading,tilt] = outdoor.position;
@@ -259,6 +369,7 @@ function revisitMemory(outdoor) {
   $('title').textContent = outdoor.name;
 }
 function overview() {
+  if (passageEntry) clearPassage();
   route=null;updateGuide();walking=false;updateDoors();orbit.enabled=true;keys.clear();atlas.classList.remove('walking');
   $('map-toggle').hidden=true;$('touch').hidden=true;$('enter').hidden=false;
   $('hint').textContent=mobile.matches?'拖动旋转 · 双指缩放 · 点选地标':'拖动旋转 · 滚轮缩放 · 选择地标';
@@ -324,6 +435,13 @@ function move(dt) {
   const dx=(Math.cos(yaw)*strafe-Math.sin(yaw)*forward)*amount;
   const dz=(-Math.sin(yaw)*strafe-Math.cos(yaw)*forward)*amount;
   const pos=eye.position;
+  if (passageEntry) {
+    if (inPassage(sections, pos.x + dx, pos.z)) pos.x += dx;
+    if (inPassage(sections, pos.x, pos.z + dz)) pos.z += dz;
+    pos.y = sectionAt(sections, -pos.z)[1] + eyeHeight;
+    dirty = true;
+    return;
+  }
   if(walkable(nav,layout.bridge,pos.x+dx,pos.z))pos.x+=dx;
   if(walkable(nav,layout.bridge,pos.x,pos.z+dz))pos.z+=dz;
   pos.y=floor(pos.x,pos.z)+eyeHeight;
@@ -338,6 +456,17 @@ function move(dt) {
 function frame(now) {
   const dt=Math.min(.05,(now-previous)*.001);previous=now;
   if(walking && !directory.open && !houseDoor.open && !trailMap.open) move(dt);
+  if (passageEntry) {
+    if (dirty) {
+      passageAsset.lightAt(eye.position.z);
+      renderer.render(passageAsset.scene, eye);
+      updateDoors();
+      updateGuide();
+      dirty = false;
+    }
+    requestAnimationFrame(frame);
+    return;
+  }
   if (walking && eye.position.z>40 && !reduced.matches && !directory.open && now-lastWater>=1000/60 - 1) {
     water.value=now*.001;lastWater=now;dirty=true;
   }
@@ -486,10 +615,13 @@ async function start() {
   const landmark=places.get(query.get('place'));
   const view=layout.views.find(v=>v.id===query.get('view'));
   const trip=layout.routes.find(r=>r.id===query.get('route'));
-  if (memory) revisitMemory(memory.outdoor);
-  else if (view) {
+  const entrance=places.get(query.get('passage'));
+  if (memory) await revisitMemory(memory.outdoor);
+  else if (entrance?.passage) {
+    if (!await enterPassage(entrance)) walk(entrance, layout.views.find(v => v.id === entrance.passageExit));
+  } else if (view) {
     const near=layout.places.reduce((a,b)=>Math.hypot(b.at[0]-view.at[0],b.at[1]-view.at[1])<Math.hypot(a.at[0]-view.at[0],a.at[1]-view.at[1])?b:a);
-    walk(near,{...view,tilt:view.pitch});
+    walk(near,{...view,tilt:view.pitch,returning: near.passageExit === view.id && query.get('facing') === 'out'});
     $('title').textContent=view.name;
     if(!atDoor(near,...view.at))nearby=null;
   } else if(returning)walk(returning,{returning:true});
