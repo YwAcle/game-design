@@ -2,12 +2,31 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { floorHeight, terrain, walkable, atDoor } from '../src/navigation.mjs';
+import { sectionAt, inPassage } from '../src/passage.mjs';
 
 const read = file => JSON.parse(fs.readFileSync(new URL('../' + file, import.meta.url)));
 const layout = read('layout.json'), nav = read('navigation.json');
 const places = Object.fromEntries(layout.places.map(p => [p.id, p.at]));
 const at = point => typeof point === 'string' ? places[point] : point;
 const key = point => at(point).join(',');
+
+test('the passage follows the surface scale and has a clear walk from end to end', () => {
+  const {sections} = read('passage.json');
+  const [a,b] = ['willow','shack'].map(id => layout.places.find(place => place.id === id).door);
+  const length = sections.at(-1)[0];
+  assert.ok(length >= Math.hypot(b[0] - a[0], b[1] - a[1]));
+  assert.deepEqual(sectionAt(sections, 2.5), [.1, -.36, 1.9]);
+  for (let distance = 1; distance <= length - 1; distance += .25) {
+    const [center, , width] = sectionAt(sections, distance);
+    assert.ok(inPassage(sections, center, -distance));
+    for (const side of [-1, 1]) {
+      assert.ok(inPassage(sections, center + side * .6, -distance));
+      assert.equal(inPassage(sections, center + side * (width - .4), -distance), false);
+    }
+  }
+  assert.equal(inPassage(sections, 0, 0), false);
+  assert.equal(inPassage(sections, 0, -length), false);
+});
 
 test('every landmark joins the same trail network', () => {
   const graph = new Map();
