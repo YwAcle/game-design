@@ -2,7 +2,7 @@ function routePoint(point, places) {
   return typeof point === 'string' ? places.get(point) : point;
 }
 
-export function drawTrailMap(canvas, layout, nav, position, route, stop, yaw, passage) {
+export function drawTrailMap(canvas, layout, nav, position, route, stop, yaw) {
   const context = canvas.getContext('2d');
   const {width, height} = canvas;
   const left = -122, top = -106, meters = 250;
@@ -39,12 +39,6 @@ export function drawTrailMap(canvas, layout, nav, position, route, stop, yaw, pa
     context.stroke();
   }
   for (const path of layout.trails) line(path.map(point => routePoint(point, places)), '#f6edd4', 5);
-  if (passage) {
-    context.save();
-    context.setLineDash([9, 7]);
-    line(passage, '#365e67', 4);
-    context.restore();
-  }
 
   if (route) {
     const remaining = route.stops.slice(stop).map(point => routePoint(point, places));
