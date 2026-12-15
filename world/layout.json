@@ -1272,6 +1272,13 @@
   },
   "views": [
     {
+      "id": "highland-shore",
+      "name": "高地湖坡",
+      "at": [58, 36],
+      "look": [69, 55],
+      "pitch": -0.22
+    },
+    {
       "id": "shore",
       "name": "黑湖栈桥",
       "at": [

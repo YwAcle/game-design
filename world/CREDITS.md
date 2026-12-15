@@ -67,3 +67,8 @@ Three.js r180 的 Reflector 生成岸景倒影。波纹贴图由本项目的方�
 
 - 打人柳、尖叫棚屋和猫头鹰棚屋使用本仓库 Blender 原创模型。打人柳露根随地图地面起伏，舱盖放在根间小径尽头。尖叫棚屋移到远离球场的霍格莫德外缘。猫头鹰棚屋装在廊桥西侧的岩坡上，沿石阶可走到约 2.2 米高的拱门前。
 - Blender 源模型保留各构件。网页导出把三处地标按集合合并网格，并把木纹、石材和苔色烘焙到本地颜色图集。地标尺度、石阶起伏和地道落点在第一人称中复核。[网页实景](landmarks-walk.jpg)
+
+### 高地地表与碎石
+
+- 草土采用 Charlotte Baglioni 的 Leafy Grass，苔岩和路面分别采用 Rob Tuytel 的 Mossy Rock 与 Gravel Ground 01，均为 CC0。取三套素材的 1K 贴图，色彩图以 896 像素的边长存为 WebP，法线和粗糙度贴图为 768 像素。`*-detail.webp` 用 RGB 存 OpenGL 法线、Alpha 存粗糙度。[草土](https://polyhaven.com/a/leafy_grass) · [苔岩](https://polyhaven.com/a/mossy_rock) · [碎石路面](https://polyhaven.com/a/gravel_ground_01) · [Poly Haven 许可](https://polyhaven.com/license)
+- 碎石用原创网格，沿步道两侧及潮湿岸坡成簇摆放，石底嵌入导航地形。实例化参考 Three.js r180 的公开撒布示例，分布沿用本项目的步道与地形数据。[Three.js 撒布示例](https://github.com/mrdoob/three.js/blob/r180/examples/webgl_instancing_scatter.html)

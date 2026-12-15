@@ -16,6 +16,8 @@
 
 在地图网址后加上 `?view=water` 可直接到黑湖泊位。船屋、小船和铁灯随视角投下倒影，浅水处可见湖底碎石。同机位的新旧网页截图见 `world/lake-comparison.jpg`。
 
+在本地用 `/world/?view=highland-shore` 查看黑湖东岸的湿岩、碎石和草土交界，用 `/world/?place=gamekeeper-trail` 查看猎场小径的砂砾和苔岩路标。地表材质随坡度和沿岸高度过渡，路肩和水边的碎石有实际的三维起伏。[同机位网页对照](world/ground-comparison.jpg)
+
 沿西线可穿过山谷廊桥，桥内机位为 `/world/?view=gallery`。黑湖和廊桥的官方插画、上一版及本版浏览器原色截图见 `world/style-comparison.jpg`。
 
 球场可从西线穿过山谷廊桥步行抵达。草地机位为 `/world/?view=pitch`，官方季赛画面与新旧网页实景对照见 `world/pitch-comparison.jpg`。

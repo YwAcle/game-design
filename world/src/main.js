@@ -8,6 +8,7 @@ import { floorHeight, walkable, atDoor } from './navigation.mjs';
 import { readStoredState, STORAGE_KEY } from '../../src/shared/memory-data.js';
 import { drawTrailMap } from './trail-map.js';
 import { addWoodlands } from './woodlands.js';
+import { addHighlandGround, loadGroundMaterials } from './ground.js';
 
 const $ = id => document.getElementById(id);
 const canvas = $('view'), atlas = $('atlas'), directory = $('places');
@@ -427,7 +428,11 @@ async function start() {
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.shadowMap.enabled=true;
   renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
   lightScene();
-  [layout,nav,destinations]=await Promise.all([json('./layout.json?v=landmarks'),json('./navigation.json?v=landmarks'),json('./rooms.json'),evening(scene)]);
+  let groundMaterials;
+  [layout,nav,destinations,groundMaterials] = await Promise.all([
+    json('./layout.json?v=highland-ground'), json('./navigation.json?v=landmarks'), json('./rooms.json'),
+    loadGroundMaterials(renderer), evening(scene),
+  ]);
   for(const p of layout.places)places.set(p.id,p);
   try {
     for (const id of JSON.parse(localStorage.getItem(explorationKey) ?? '[]')) {
@@ -449,7 +454,6 @@ async function start() {
     if(obj.material.name==='Lake') surface=obj;
     if(obj.material.name==='Water glint')obj.visible=false;
     if(obj.material.name==='Pavilion glass') obj.castShadow=false;
-    if(obj.material.name==='Highland turf and exposed shore') tintMeadows(obj.geometry);
     if(obj.material.name.startsWith('Silver fir')){
       obj.material.transparent=false;obj.material.alphaTest=.36;obj.material.depthWrite=true;
       obj.material.side=THREE.DoubleSide;obj.castShadow=false;
@@ -470,6 +474,7 @@ async function start() {
   }
   scene.add(gltf.scene);
   addWoodlands(scene, layout, nav);
+  addHighlandGround(scene, gltf.scene, layout, nav, groundMaterials);
   water = await blackLake(scene, nav, renderer, surface);
   renderer.shadowMap.needsUpdate=true;
   orbit=new OrbitControls(mapCamera,canvas);orbit.enablePan=false;orbit.minDistance=35;orbit.maxDistance=320;
@@ -500,18 +505,6 @@ async function start() {
   new ResizeObserver(resize).observe(atlas);requestAnimationFrame(frame);
 }
 
-function tintMeadows(geometry) {
-  const {position, color} = geometry.attributes;
-  if (!color) return;
-  for (let i = 0; i < position.count; i++) {
-    const x = position.getX(i), z = position.getZ(i);
-    const slope = Math.max(0, geometry.attributes.normal.getY(i));
-    const patch = .5+.24*Math.sin(.093*x+.17*z)+.19*Math.cos(.11*x-.153*z);
-    const meadow = THREE.MathUtils.smoothstep(slope,.63,.94);
-    color.setXYZ(i,Math.min(1,color.getX(i)*(1+meadow*(.23+.62*patch))),
-      Math.min(1,color.getY(i)*(1+meadow*(.28+.70*patch))),color.getZ(i)*(1-meadow*.19));
-  }
-}
 $('retry').onclick=()=>location.reload();
 if (viewport) {
   fitVisualViewport();
