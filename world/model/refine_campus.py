@@ -68,42 +68,9 @@ def beam(name, start, end, base, tip, material, sides=8):
 
 
 wood = pigment("Glazed timber", "263C35", .12)
-wood_high = pigment("Painted timber edges", "51685A", .13)
 trim = pigment("Antique gilt", "BC9252", .23)
 dark = pigment("Display shadows", "382531")
-warm = pigment("Backlit amber panes", "A4573D", .70)
 rose = pigment("Mulberry enamel", "783D53", .15)
-paper = pigment("Ochre wrapper", "E5AD62", .35)
-candies = [pigment("Glass sweets " + label, color, .22) for label, color in (
-    ("rose","E6ACA6"),("mint","84B095"),("violet","A289B1"),("red","B25163"),("cream","F1D299"),
-)]
-
-# Build the angled bay over the south face of the existing stone shop.
-for x, y, angle in [(-35.35, 76.44, -.25), (-34.04, 76.27, .04), (-32.72, 76.48, .33)]:
-    box("Honeydukes · bay casing", (x,y,5.02), (1.39,.42,2.16), wood, angle)
-    box("Honeydukes · lit display back", (x,y-.226,5.23), (1.19,.055,1.28), warm, angle)
-    for height in (4.54,5.09,5.71):
-        box("Display shelf", (x,y-.33,height), (1.22,.33,.075), wood_high, angle)
-    for index in range(5):
-        dx = (index-2)*.214
-        for shelf in (4.58,5.14):
-            tall = random.uniform(.10,.25)
-            color = random.choice(candies)
-            shape("Wrapped sweets", (x+dx,y-.36+dx*sin(angle),shelf+tall*.63),
-                  (.11,.097,tall), color, random.random())
-    for dx in (-.62,.62):
-        box("Mullion", (x+dx,y-.35+dx*sin(angle),5.19), (.075,.1,1.47), trim, angle)
-    box("Inset enamel panel", (x,y-.25,4.17), (1.10,.08,.35), rose, angle)
-    for dx in (-.35,-.14,.12,.38):
-        box("Dry-brushed edge", (x+dx,y-.30+dx*sin(angle),4.32), (.17,.013,.025), wood_high, angle)
-box("Sign plate", (-34.05,76.20,6.23), (3.45,.28,.52), wood)
-box("Sign border", (-34.05,76.041,6.23), (3.28,.06,.42), trim)
-box("Sign inset", (-34.05,76.0,6.23), (3.16,.06,.32), dark)
-bpy.ops.object.text_add(location=(-34.05,75.951,6.11), rotation=(pi/2,0,0))
-sign = place("Honeydukes · hand-lettered fascia", paper)
-sign.data.body = "H O N E Y D U K E S"
-sign.data.align_x = 'CENTER'
-sign.data.size = .23
 
 # Layer faceted old-growth silhouettes on either side of the existing walk.
 bark = [pigment("Forest bark " + str(i), code) for i, code in
