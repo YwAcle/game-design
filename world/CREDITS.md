@@ -72,3 +72,8 @@ Three.js r180 的 Reflector 生成岸景倒影。波纹贴图由本项目的方�
 
 - 草土采用 Charlotte Baglioni 的 Leafy Grass，苔岩和路面分别采用 Rob Tuytel 的 Mossy Rock 与 Gravel Ground 01，均为 CC0。取三套素材的 1K 贴图，色彩图以 896 像素的边长存为 WebP，法线和粗糙度贴图为 768 像素。`*-detail.webp` 用 RGB 存 OpenGL 法线、Alpha 存粗糙度。[草土](https://polyhaven.com/a/leafy_grass) · [苔岩](https://polyhaven.com/a/mossy_rock) · [碎石路面](https://polyhaven.com/a/gravel_ground_01) · [Poly Haven 许可](https://polyhaven.com/license)
 - 碎石用原创网格，沿步道两侧及潮湿岸坡成簇摆放，石底嵌入导航地形。实例化参考 Three.js r180 的公开撒布示例，分布沿用本项目的步道与地形数据。[Three.js 撒布示例](https://github.com/mrdoob/three.js/blob/r180/examples/webgl_instancing_scatter.html)
+
+### 高地冷杉
+
+- 参考 Poly Haven 的 Fir Tree 01 中瘦长树干、分层横枝和枝梢针叶的形态。复用 Rob Tuytel 与 Rico Cilliers 的 CC0 树皮色彩、法线和针叶图集。针叶图集合并颜色与透明度，树皮贴图缩到 512 像素。[Fir Tree 01](https://polyhaven.com/a/fir_tree_01) · [Poly Haven 许可](https://polyhaven.com/license)
+- 同一套根、主干、侧枝与针叶片按树高、枝层和树冠宽度生成三种变体。网页按林区实例化，在原有落点混合树形、大小和方向。三种冷杉的 Draco GLB 共约 1.4 MB，贴图嵌在模型内。[浏览器实景及单株对照](woodland-comparison.jpg)
