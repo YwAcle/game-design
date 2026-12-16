@@ -441,9 +441,12 @@ async function start() {
   } catch {}
   renderExploration();
   const decoder = new DRACOLoader().setDecoderPath('../assets/draco/');
-  let gltf;
+  const loader = new GLTFLoader().setDRACOLoader(decoder);
+  let gltf, woodland;
   try {
-    gltf = await new GLTFLoader().setDRACOLoader(decoder).loadAsync('./grounds.glb?v=landmarks');
+    [gltf, woodland] = await Promise.all([
+      loader.loadAsync('./grounds.glb?v=landmarks'), loader.loadAsync('./woodland.glb'),
+    ]);
   } finally {
     decoder.dispose();
   }
@@ -473,7 +476,7 @@ async function start() {
     scene.add(lamp);
   }
   scene.add(gltf.scene);
-  addWoodlands(scene, layout, nav);
+  addWoodlands(scene, layout, nav, woodland.scene, renderer);
   addHighlandGround(scene, gltf.scene, layout, nav, groundMaterials);
   water = await blackLake(scene, nav, renderer, surface);
   renderer.shadowMap.needsUpdate=true;

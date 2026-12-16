@@ -18,6 +18,10 @@
 
 在本地用 `/world/?view=highland-shore` 查看黑湖东岸的湿岩、碎石和草土交界，用 `/world/?place=gamekeeper-trail` 查看猎场小径的砂砾和苔岩路标。地表材质随坡度和沿岸高度过渡，路肩和水边的碎石有实际的三维起伏。[同机位网页对照](world/ground-comparison.jpg)
 
+高地林地由宽冠、瘦高和幼树三种冷杉组成。可在黑湖东岸看针叶与树皮，在猎场小径看混合树形的林缘。单棵可编辑模型见 [Woodland.blend](world/model/Woodland.blend)，地形实景与三种树形见 [冷杉对照](world/woodland-comparison.jpg)。
+
+在仓库根目录运行 `blender -b --factory-startup --python-exit-code 1 -P world/model/build_woodland.py` 可重建三种冷杉，输出 `world/model/Woodland.blend` 和网页资源 `world/woodland.glb`。贴图来源和组装方式记录在 [美术来源](world/CREDITS.md)。
+
 沿西线可穿过山谷廊桥，桥内机位为 `/world/?view=gallery`。黑湖和廊桥的官方插画、上一版及本版浏览器原色截图见 `world/style-comparison.jpg`。
 
 球场可从西线穿过山谷廊桥步行抵达。草地机位为 `/world/?view=pitch`，官方季赛画面与新旧网页实景对照见 `world/pitch-comparison.jpg`。
