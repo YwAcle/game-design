@@ -87,6 +87,8 @@ function groundMaterial(source, kind, base, stone) {
           float wet = .10;
           vec4 details = vec4(0., 0., 0., dot(vec3(reliefX.a, reliefY.a, reliefZ.a), weight));
         ` : kind === 'path' ? `
+          float villageCenter = 73.27 + .53 * sin((p.x + 56.) * .135);
+          if (p.x > -58.95 && p.x < -23.66 && abs(p.y - villageCenter) < 2.84) discard;
           vec3 albedo = texture2D(groundColor, groundUV / 2.7).rgb * vec3(.90, .88, .79);
           vec4 details = texture2D(normalMap, groundUV / 2.7);
           float wet = .24 * (1. - groundVariation);
@@ -206,6 +208,7 @@ function scatterStones(scene, layout, nav, stone) {
             transform.updateMatrix();
             const value = (.69 + .30 * random()) * (wet ? .92 : 1);
             if (px > -14.8 && px < 22 && pz > -94.2 && pz < -86.65) continue;
+            if (px > -59 && px < -23.5 && pz > -76.8 && pz < -69.9) continue;
             batches[Number(radius > .18)].push([transform.matrix.clone(), value]);
           }
         }

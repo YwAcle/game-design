@@ -53,6 +53,18 @@ test('the station apron and approach remain walkable around its columns', () => 
   }
 });
 
+test('Hogsmeade high street stays open between the new shopfronts', () => {
+  for (let x = -54; x <= -25; x += .25) {
+    assert.ok(walkable(nav, layout.bridge, x, -73.2), 'street at ' + x);
+  }
+  for (const at of [[-34.2, -75.95], [-43.1, -71.17], [-18.2, -69.6]]) {
+    assert.equal(walkable(nav, layout.bridge, ...at), false, 'solid frontage at ' + at);
+  }
+  for (const id of ['honeydukes', 'village']) {
+    assert.ok(walkable(nav, layout.bridge, ...layout.views.find(view => view.id === id).at), id);
+  }
+});
+
 test('all guided walks follow connected, existing paths', () => {
   const edges = new Set();
   for(const trail of layout.trails) for(let i=1;i<trail.length;i++){

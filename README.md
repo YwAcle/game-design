@@ -14,6 +14,8 @@
 
 从黑湖到西谷球场共用同一片暮色天空。网页新旧实景与参考对照见 [入校与校园对照图](world/arrival-comparison.jpg)。用 `/world/?view=honeydukes` 查看原创蜂蜜公爵橱窗，或用 `/world/?view=house-doors` 查看北廊的两扇学院门。
 
+从 `/world/?view=village` 可步行经过新版霍格莫德主街，走近蜂蜜公爵的绿漆凸窗，也可沿街去三把扫帚。村街采用随坡铺设的石路、陡坡石板屋顶和旧石砌立面。[同机位网页对照](world/village-comparison.jpg) · [可编辑街区](world/model/Village.blend)
+
 在地图网址后加上 `?view=water` 可直接到黑湖泊位。船屋、小船和铁灯随视角投下倒影，浅水处可见湖底碎石。同机位的新旧网页截图见 `world/lake-comparison.jpg`。
 
 在本地用 `/world/?view=highland-shore` 查看黑湖东岸的湿岩、碎石和草土交界，用 `/world/?place=gamekeeper-trail` 查看猎场小径的砂砾和苔岩路标。地表材质随坡度和沿岸高度过渡，路肩和水边的碎石有实际的三维起伏。[同机位网页对照](world/ground-comparison.jpg)
@@ -23,6 +25,8 @@
 从 `/world/?view=station` 看霍格莫德车站全景，或从 `/world/?view=platform-934` 走到九又四分之三站牌、铁棚和静停列车旁。站台精修采用电影片场的金属与石材质感，以及游戏画面里的冷暖光对照。[同机位网页对照](world/station-comparison.jpg) · [可编辑站台](world/model/Station.blend)
 
 在仓库根目录运行 `blender -b world/model/Hogwarts_Grounds.blend --python-exit-code 1 -P world/model/build_station.py` 可重建站台源模型。下方的既有 GLB 导出流程会装入 `Station.blend`。
+
+在仓库根目录运行 `blender -b world/model/Hogwarts_Grounds.blend --python-exit-code 1 -P world/model/build_village.py` 可重建霍格莫德主街源模型和临街碰撞数据。既有 GLB 导出流程会装入 `Village.blend`。
 
 在仓库根目录运行 `blender -b --factory-startup --python-exit-code 1 -P world/model/build_woodland.py` 可重建三种冷杉，输出 `world/model/Woodland.blend` 和网页资源 `world/woodland.glb`。贴图来源和组装方式记录在 [美术来源](world/CREDITS.md)。
 
