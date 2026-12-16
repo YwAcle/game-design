@@ -420,7 +420,7 @@ beam("Brass telescope",(27.66,23.37,12.55),(28.42,24.69,13.31),.12,.23,metallic,
 beam("Telescope objective rim",(28.37,24.61,13.27),(28.46,24.77,13.36),.248,.248,copper,12)
 details.append([27.65,-24.17,28.25,-23.55])
 
-# Give the inner forest and station platform their own recognizable stopping places.
+# Give the inner forest its own recognizable stopping place.
 moss = pigment("Forest moss dabs","657754",.12)
 rock = pigment("Forest granite shade","565E59",.05)
 for x,y,z,scale in [(95.15,81.2,3.25,(1.4,.88,.99)),(98.65,81.4,3.24,(1.13,.7,.86)),(99.9,79.4,3.23,(.8,1.1,.8))]:
@@ -432,24 +432,6 @@ beam("Fallen tree in the glade",(95.3,81.4,3.39),(99.3,81.8,3.55),.52,.32,bark[1
 box("Lantern base in the glade",(97.0,80.64,3.51),(.43,.41,.35),bark[1])
 box("Lantern glass in the glade",(97.0,80.64,3.85),(.19,.19,.28),lamp)
 box("Lantern cap in the glade",(97.0,80.64,4.02),(.29,.29,.07),copper)
-
-rail_sign = pigment("Station sign oxblood","672F36",.14)
-box("Station sign board",(12.8,90.04,5.59),(3.39,.16,.49),rail_sign)
-box("Station sign upper beading",(12.8,89.934,5.81),(3.39,.05,.048),trim)
-box("Station sign lower beading",(12.8,89.934,5.37),(3.39,.05,.048),trim)
-bpy.ops.object.text_add(location=(12.8,89.92,5.49),rotation=(pi/2,0,0))
-station_sign = place("Hogsmeade · station sign",paper)
-station_sign.data.body = "HOGSMEADE STATION"
-station_sign.data.align_x = 'CENTER'
-station_sign.data.size = .205
-for x in (11.22,14.38):
-    box("Station sign support",(x,90.04,4.63),(.14,.14,2.02),wood)
-for x in (9.4,14.7):
-    box("Platform bench seat",(x,89.31,4.33),(1.52,.57,.13),planter)
-    box("Platform bench back",(x,89.55,4.64),(1.52,.13,.38),wood_high)
-    for dx in (-.55,.55):
-        box("Platform bench leg",(x+dx,89.32,4.1),(.12,.42,.49),wood)
-    details.append([x-.76,-89.62,x+.76,-89.02])
 
 nav_path = Path(bpy.data.filepath).parents[1]/"navigation.json"
 navigation = json.loads(nav_path.read_text())

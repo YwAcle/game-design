@@ -37,7 +37,7 @@ Three.js r180 的 Reflector 生成岸景倒影。波纹贴图由本项目的方�
 - **总体关系。** 城堡、崖岸和礼堂的高低轮廓延续电影微缩模型的启发。城堡外的区域尺度、路径、树线、月台和站屋相互位置经重新安排。游戏画面的轮廓、明暗和局部暖灯用于美术方向。[电影模型及制作说明](https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/art-department/) · [游戏官网](https://www.harrypottermagicawakened.com/cn/)
 - **草药温室。** 官方赛季片约 00:34 的温室段落提供暖色侧光和植物色块，片场照片提供玻璃与栽培台的关系。在 Blender 内编辑既有 Landegem 玻璃温室的架体和玻璃，整理出面向步道的种植区。花槽与叶丛采用 Quaternius 构件。[官方赛季片](https://nie.v.netease.com/nie/2023/1010/cdab6a2770ecb48f0683b18a058bc1b6qt.mp4) · [片场温室](https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/sets/professor-sprouts-greenhouse-2/) · [温室底模](https://icosa.gallery/view/b-T7XOa2VUK)
 - **海格小屋与禁林。** 石面、木框和暖灯参考片场。林缘参考游戏官网禁林插画的近景树干与暖光，片场林门用于对照铁栅尺度。近路树干使用 Poly Haven 冷杉模型减面，背后的枝冠沿用 Blender 渲染的剪影贴片。人物和原画的戏剧性光效不在实景对照中。[小屋片场照片](https://www.wbstudiotour.co.uk/wp-content/uploads/2026/01/Hagrids-Hut.webp) · [游戏官网禁林图](https://nie.res.netease.com/r/pic/20221019/5dd216f5-8e05-420b-a8e5-e3fb5019efc9.jpg) · [片场禁林](https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/sets/the-forbidden-forest/) · [冷杉模型](https://polyhaven.com/a/fir_tree_01)
-- **霍格莫德与车站。** 村街、屋脊、集市和月台采用原有 KayKit、Quaternius 构件重组。静态蒸汽机车使用 Gianni Polito 的《Steam Locomotive》，许可 CC Attribution，在 Blender 中改为绛红锅炉、深色底架。站屋与铁轨的布局按户外游览设计。[机车原作](https://icosa.gallery/view/5aE2a34t012) · [电影机车与月台](https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/sets/platform-9-%c2%be/)
+- **霍格莫德与车站。** 村街、屋脊、集市和月台采用原有 KayKit、Quaternius 构件重组。初版静态蒸汽机车使用 Gianni Polito 的《Steam Locomotive》，许可 CC Attribution，在 Blender 中改为绛红锅炉、深色底架。站屋与铁轨的布局按户外游览设计。[机车原作](https://icosa.gallery/view/5aE2a34t012) · [电影机车与月台](https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/sets/platform-9-%c2%be/)
 
 ### 入校与校园细化
 
@@ -47,8 +47,8 @@ Three.js r180 的 Reflector 生成岸景倒影。波纹贴图由本项目的方�
 
 ### 校园漫游地图
 
-- 沿用本项目已保存的《魔法觉醒》温室赛季画面和禁林宣传插画。温室内廊的玻璃骨架、栽培台与暖灯参考温室画面，植物造型、开放通道和位置为原创。禁林内环加了岩块、倒木和暖灯。南瓜地、露台与车站站名牌使用同一套模块色面，平面布局服务于连续步行。[游戏赛季画面](https://nie.v.netease.com/nie/2023/1010/cdab6a2770ecb48f0683b18a058bc1b6qt.mp4) · [禁林插画](https://nie.res.netease.com/r/pic/20221019/5dd216f5-8e05-420b-a8e5-e3fb5019efc9.jpg) · [片场温室](https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/sets/professor-sprouts-greenhouse-2/)
-- 温室内廊、南瓜垄、观星望远镜、林深空地和月台陈设均可在同一个 Blender 源文件里编辑。细化脚本会更新导航障碍数据。网页路线和总图使用同一份 `layout.json`。
+- 沿用本项目已保存的《魔法觉醒》温室赛季画面和禁林宣传插画。温室内廊的玻璃骨架、栽培台与暖灯参考温室画面，植物造型、开放通道和位置为原创。禁林内环加了岩块、倒木和暖灯。南瓜地、露台与初版车站站名牌使用同一套模块色面，平面布局服务于连续步行。[游戏赛季画面](https://nie.v.netease.com/nie/2023/1010/cdab6a2770ecb48f0683b18a058bc1b6qt.mp4) · [禁林插画](https://nie.res.netease.com/r/pic/20221019/5dd216f5-8e05-420b-a8e5-e3fb5019efc9.jpg) · [片场温室](https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/sets/professor-sprouts-greenhouse-2/)
+- 温室内廊、南瓜垄、观星望远镜和林深空地均可在高地 Blender 源文件里编辑。新版月台陈设见 Station.blend。细化脚本会更新导航障碍数据。网页路线和总图使用同一份 `layout.json`。
 
 ### 草药温室换盆台
 
@@ -77,3 +77,9 @@ Three.js r180 的 Reflector 生成岸景倒影。波纹贴图由本项目的方�
 
 - 参考 Poly Haven 的 Fir Tree 01 中瘦长树干、分层横枝和枝梢针叶的形态。复用 Rob Tuytel 与 Rico Cilliers 的 CC0 树皮色彩、法线和针叶图集。针叶图集合并颜色与透明度，树皮贴图缩到 512 像素。[Fir Tree 01](https://polyhaven.com/a/fir_tree_01) · [Poly Haven 许可](https://polyhaven.com/license)
 - 同一套根、主干、侧枝与针叶片按树高、枝层和树冠宽度生成三种变体。网页按林区实例化，在原有落点混合树形、大小和方向。三种冷杉的 Draco GLB 共约 1.4 MB，贴图嵌在模型内。[浏览器实景及单株对照](woodland-comparison.jpg)
+
+### 九又四分之三站台精修
+
+- 电影质感参考 Warner Bros. Studio Tour 的真实布景照片。近图可见黑色烟箱、绛红锅炉和黄铜边，广角照片提供铁棚支撑、站台钟和铺装的比例。本地图的山地室外车站沿用既有地理位置，站房与铁棚采用原创布局。[片场页面](https://www.wbstudiotour.co.uk/the-experience/explore-the-tour/sets/platform-9-%c2%be/) · [片场近图](https://www.wbstudiotour.co.uk/wp-content/uploads/2026/02/hogwarts-express-1920x1080-1-e1785931324159.jpg) · [片场广角](https://www.wbstudiotour.co.uk/wp-content/uploads/2026/02/hogwarts-express-wide-1920x1080-1.webp)
+- 游戏画风参考《霍格沃茨之遗》媒体页的公开场景截图，采用冷环境、琥珀灯和暖色石材之间的明暗关系。该画面为游戏里的楼梯厅。[官方媒体页](https://www.hogwartslegacy.com/en-us/media) · [游戏截图](https://cdn-hogwartslegacy.warnerbrosgames.com/media/screen-02.jpg)
+- 查看 Nathaniel Onandia 的机车模型和 Tessa Cowan 3D 的 Jacobite 模型，观察烟箱、缓冲器、轮辐与传动杆在正侧两面的关系。车体、站棚、站房与路牌由本项目重新建模，沿用工程已有的 Quaternius 砖石、石板和木纹资源。第三方模型仅作视觉参考。[Nathaniel Onandia](https://sketchfab.com/3d-models/none-373a1594ecd24ee59f4517cb2d5a7b96) · [Tessa Cowan 3D](https://sketchfab.com/3d-models/none-a41dee279d8e4ef1b07a947bfeebf84c) · [网页实景对照](station-comparison.jpg)
