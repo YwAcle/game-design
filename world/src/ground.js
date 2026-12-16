@@ -205,6 +205,7 @@ function scatterStones(scene, layout, nav, stone) {
             transform.scale.set(radius, height, radius * (.57 + .46 * random()));
             transform.updateMatrix();
             const value = (.69 + .30 * random()) * (wet ? .92 : 1);
+            if (px > -14.8 && px < 22 && pz > -94.2 && pz < -86.65) continue;
             batches[Number(radius > .18)].push([transform.matrix.clone(), value]);
           }
         }

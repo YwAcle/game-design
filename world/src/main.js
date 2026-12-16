@@ -430,7 +430,7 @@ async function start() {
   lightScene();
   let groundMaterials;
   [layout,nav,destinations,groundMaterials] = await Promise.all([
-    json('./layout.json?v=highland-ground'), json('./navigation.json?v=landmarks'), json('./rooms.json'),
+    json('./layout.json?v=station'), json('./navigation.json?v=station'), json('./rooms.json'),
     loadGroundMaterials(renderer), evening(scene),
   ]);
   for(const p of layout.places)places.set(p.id,p);
@@ -445,7 +445,7 @@ async function start() {
   let gltf, woodland;
   try {
     [gltf, woodland] = await Promise.all([
-      loader.loadAsync('./grounds.glb?v=landmarks'), loader.loadAsync('./woodland.glb'),
+      loader.loadAsync('./grounds.glb?v=station'), loader.loadAsync('./woodland.glb'),
     ]);
   } finally {
     decoder.dispose();
@@ -465,6 +465,11 @@ async function start() {
   for (const [x,y,z] of layout.shoreLights) {
     const lamp = new THREE.PointLight(0xffc189, 12, 8);
     lamp.position.set(x,y+.20,z+.27);
+    scene.add(lamp);
+  }
+  for (const [x, y, z, power] of layout.stationLights) {
+    const lamp = new THREE.PointLight(0xffbe72, power, 8);
+    lamp.position.set(x, y, z);
     scene.add(lamp);
   }
   for (const [id, dx, dz, height, energy] of [

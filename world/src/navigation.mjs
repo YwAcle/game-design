@@ -56,7 +56,8 @@ export function walkable(nav, bridge, x, z) {
   });
   const overlaps = ([left, top, right, bottom]) =>
     x > left - .31 && x < right + .31 && z > top - .31 && z < bottom + .31;
-  if (atTerrace || nav.blocks.some(overlaps) || nav.detailBlocks?.some(overlaps) || nav.atlasBlocks?.some(overlaps)) return false;
+  if (atTerrace || nav.blocks.some(overlaps) || nav.detailBlocks?.some(overlaps) || nav.atlasBlocks?.some(overlaps) ||
+      nav.stationBlocks?.some(overlaps)) return false;
   return !nav.landmarkBlocks?.some(overlaps) ||
     !!nav.flights?.some(stair=>stair.site === 'owlery' && stairProgress(stair,x,z) !== undefined);
 }

@@ -20,6 +20,10 @@
 
 高地林地由宽冠、瘦高和幼树三种冷杉组成。可在黑湖东岸看针叶与树皮，在猎场小径看混合树形的林缘。单棵可编辑模型见 [Woodland.blend](world/model/Woodland.blend)，地形实景与三种树形见 [冷杉对照](world/woodland-comparison.jpg)。
 
+从 `/world/?view=station` 看霍格莫德车站全景，或从 `/world/?view=platform-934` 走到九又四分之三站牌、铁棚和静停列车旁。站台精修采用电影片场的金属与石材质感，以及游戏画面里的冷暖光对照。[同机位网页对照](world/station-comparison.jpg) · [可编辑站台](world/model/Station.blend)
+
+在仓库根目录运行 `blender -b world/model/Hogwarts_Grounds.blend --python-exit-code 1 -P world/model/build_station.py` 可重建站台源模型。下方的既有 GLB 导出流程会装入 `Station.blend`。
+
 在仓库根目录运行 `blender -b --factory-startup --python-exit-code 1 -P world/model/build_woodland.py` 可重建三种冷杉，输出 `world/model/Woodland.blend` 和网页资源 `world/woodland.glb`。贴图来源和组装方式记录在 [美术来源](world/CREDITS.md)。
 
 沿西线可穿过山谷廊桥，桥内机位为 `/world/?view=gallery`。黑湖和廊桥的官方插画、上一版及本版浏览器原色截图见 `world/style-comparison.jpg`。

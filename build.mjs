@@ -39,6 +39,7 @@ await cp('world/ground-materials', 'dist/world/ground-materials', {recursive:tru
 await copyFile('world/ground-comparison.jpg', 'dist/world/ground-comparison.jpg');
 await copyFile('world/woodland.glb', 'dist/world/woodland.glb');
 await copyFile('world/woodland-comparison.jpg', 'dist/world/woodland-comparison.jpg');
+await copyFile('world/station-comparison.jpg', 'dist/world/station-comparison.jpg');
 for (const file of ["index.html","world.css","evening-sky.jpg","moon.webp","wind-waves.webp","lakebed.webp","grounds.glb","layout.json","navigation.json","ground-plan.png","rooms.json","Three-LICENSE.txt","CREDITS.md","reference-comparison.jpg","lake-comparison.jpg","style-comparison.jpg","pitch-comparison.jpg","campus-comparison.jpg","campus-preview.jpg","arrival-comparison.jpg","map-review.jpg","highlands-preview.jpg","landmarks-walk.jpg"]) await copyFile("world/"+file,"dist/world/"+file);
 
 await build({entryPoints:['world/src/main.js'],outfile:'dist/world/world.js',bundle:true,minify:true,legalComments:'linked'});

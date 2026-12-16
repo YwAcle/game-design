@@ -40,6 +40,19 @@ test('bridge crosses above the gorge, lake and walls stop movement', () => {
   for (const point of [[-54,2.5],[0,60],[-30,-13]]) assert.equal(walkable(nav,layout.bridge,...point),false);
 });
 
+test('the station apron and approach remain walkable around its columns', () => {
+  const canWalk = (x, z) => walkable(nav, layout.bridge, x, z);
+  for (const id of ['station', 'platform-934']) {
+    assert.ok(canWalk(...layout.views.find(view => view.id === id).at), id);
+  }
+  for (let x = -9; x <= 19; x += .25) {
+    assert.ok(canWalk(x, -88.4), 'front aisle at ' + x);
+  }
+  for (const [x, z] of [[4.25, -90.65], [15, -92], [2, -94.1]]) {
+    assert.equal(canWalk(x, z), false, 'station obstacle at ' + [x, z]);
+  }
+});
+
 test('all guided walks follow connected, existing paths', () => {
   const edges = new Set();
   for(const trail of layout.trails) for(let i=1;i<trail.length;i++){

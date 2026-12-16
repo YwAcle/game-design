@@ -6,8 +6,10 @@ import bpy
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from bake_landmarks import bake_landmark
+from build_station import replace_station
 
 scene_path = Path(bpy.data.filepath)
+replace_station()
 castle = next(o for o in bpy.context.scene.objects if o.get("artist") == "Sebastian Holthausen")
 bpy.context.view_layer.objects.active = castle
 modifier = castle.modifiers.new("Web silhouette", "DECIMATE")
